@@ -1,0 +1,9 @@
+<div class="input-area">
+  <input
+    [(ngModel)]="text"
+    placeholder="Type message..."
+    (keyup.enter)="sendMessage()"
+  />
+
+  <button (click)="sendMessage()">Send</button>
+</div>

@@ -1,0 +1,54 @@
+<div class="course-card" *ngIf="course" [appHighlight]="isEnrolled">
+  <div class="course-header">
+    <h2>
+      <button type="button" class="title-button" (click)="onViewDetails()">{{ course.title }}</button>
+    </h2>
+    <span class="category-badge" [class]="'category-' + course.category">
+      {{ course.category }}
+    </span>
+  </div>
+
+  <p class="course-description">{{ course.description | truncate:120 }}</p>
+
+  <div class="course-meta">
+    <div class="meta-item">
+      <span class="meta-label">Instructor:</span>
+      <span class="meta-value">{{ course.instructor }}</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Duration:</span>
+      <span class="meta-value">{{ course.duration }} hours</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Students:</span>
+      <span class="meta-value">{{ course.enrolledStudents }}</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="onViewDetails()">
+      View Details
+    </button>
+
+    <button
+      *ngIf="!isEnrolled"
+      class="btn btn-enroll"
+      type="button"
+      (click)="onEnroll()">
+      Enroll
+    </button>
+
+    <div *ngIf="isEnrolled" class="enrolled-actions">
+      <span class="enrolled-status">Enrolled</span>
+      <button
+        class="btn btn-unenroll"
+        type="button"
+        (click)="onUnenroll()">
+        Unenroll
+      </button>
+    </div>
+  </div>
+</div>

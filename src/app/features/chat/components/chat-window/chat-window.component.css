@@ -1,0 +1,146 @@
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 1rem;
+}
+
+.chat-wrapper {
+  width: 100%;
+  max-width: 500px;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+  margin: 0;
+  padding: 16px;
+  background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+  color: white;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background: #ece5dd;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 0.5rem;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.bot-message {
+  justify-content: flex-start;
+}
+
+.msg-content {
+  max-width: 75%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  word-wrap: break-word;
+}
+
+.user-message .msg-content {
+  background: #dcf8c6;
+  border-bottom-right-radius: 2px;
+}
+
+.bot-message .msg-content {
+  background: #fff;
+  border-bottom-left-radius: 2px;
+  border: 1px solid #ddd;
+}
+
+.msg-text {
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  white-space: pre-line;
+}
+
+.msg-time {
+  font-size: 11px;
+  opacity: 0.6;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.typing-indicator .msg-text {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.input-area {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  gap: 8px;
+  background: #f0f0f0;
+}
+
+input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus {
+  border-color: #075e54;
+  box-shadow: 0 0 0 2px rgba(7, 94, 84, 0.1);
+}
+
+.send-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.send-btn:hover {
+  box-shadow: 0 4px 12px rgba(7, 94, 84, 0.3);
+  transform: translateY(-2px);
+}
+
+.send-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .chat-wrapper {
+    height: calc(100vh - 2rem);
+    max-width: 100%;
+  }
+
+  .msg-content {
+    max-width: 85%;
+  }
+}

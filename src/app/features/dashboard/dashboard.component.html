@@ -1,0 +1,57 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>My Dashboard</h1>
+    <p class="subtitle">Welcome back! Here are your enrolled courses.</p>
+  </div>
+
+  <ng-container *ngIf="viewModel$ | async as viewModel">
+    <div class="dashboard-summary">
+      <span>{{ viewModel.enrolledCount }} enrolled</span>
+      <span>{{ viewModel.totalCourses }} available</span>
+    </div>
+
+    <app-loading-spinner *ngIf="viewModel.loading"></app-loading-spinner>
+
+    <div *ngIf="viewModel.error" class="error-message">
+      <p>{{ viewModel.error }}</p>
+    </div>
+
+    <div *ngIf="!viewModel.loading && !viewModel.error && viewModel.enrolledCourses.length > 0" class="courses-grid">
+      <div *ngFor="let course of viewModel.enrolledCourses" class="course-card" [appHighlight]="true">
+        <div class="course-header">
+          <h2>{{ course.title }}</h2>
+          <span class="category-badge" [class]="'category-' + course.category">
+            {{ course.category }}
+          </span>
+        </div>
+
+        <p class="course-description">{{ course.description | truncate:140 }}</p>
+
+        <div class="course-meta">
+          <div class="meta-item">
+            <span class="meta-label">Instructor:</span>
+            <span class="meta-value">{{ course.instructor }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Duration:</span>
+            <span class="meta-value">{{ course.duration }} hours</span>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-header">
+            <span>Progress</span>
+            <strong>{{ course.progress || 0 }}%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="course.progress || 0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!viewModel.loading && !viewModel.error && viewModel.enrolledCourses.length === 0" class="empty-state">
+      <p>No courses enrolled yet</p>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,73 @@
+<ng-container *ngIf="viewModel$ | async as viewModel">
+  <app-loading-spinner *ngIf="viewModel.loading" message="Loading course details..."></app-loading-spinner>
+
+  <div *ngIf="viewModel.error" class="detail-panel">
+    <p class="enrollment-state">{{ viewModel.error }}</p>
+    <button type="button" class="back-btn" (click)="backToCourses()">Back to courses</button>
+  </div>
+
+  <div *ngIf="!viewModel.loading && !viewModel.error && viewModel.course" class="course-detail-container">
+    <button type="button" class="back-btn" (click)="backToCourses()">Back to courses</button>
+
+    <section class="detail-header">
+      <div>
+        <h1>{{ viewModel.course.title }}</h1>
+        <p>{{ viewModel.course.description }}</p>
+      </div>
+      <span class="category-badge" [class]="'category-' + viewModel.course.category">
+        {{ viewModel.course.category }}
+      </span>
+    </section>
+
+    <section class="detail-grid">
+      <div class="detail-panel">
+        <h2>Course Details</h2>
+        <dl>
+          <div>
+            <dt>Instructor</dt>
+            <dd>{{ viewModel.course.instructor }}</dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd>{{ viewModel.course.duration }} hours</dd>
+          </div>
+          <div>
+            <dt>Students</dt>
+            <dd>{{ viewModel.course.enrolledStudents }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="detail-panel">
+        <h2>Enrollment</h2>
+        <p class="enrollment-state">{{ viewModel.enrollmentMessage }}</p>
+
+        <div class="progress-section">
+          <div class="progress-header">
+            <span>Progress</span>
+            <strong>{{ viewModel.progress }}%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="viewModel.progress"></div>
+          </div>
+        </div>
+
+        <button
+          *ngIf="!viewModel.isEnrolled"
+          type="button"
+          class="btn btn-enroll"
+          (click)="enrollCourse(viewModel.course.id)">
+          Enroll
+        </button>
+
+        <button
+          *ngIf="viewModel.isEnrolled"
+          type="button"
+          class="btn btn-unenroll"
+          (click)="unenrollCourse(viewModel.course.id)">
+          Unenroll
+        </button>
+      </div>
+    </section>
+  </div>
+</ng-container>

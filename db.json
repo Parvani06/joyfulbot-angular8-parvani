@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Joyful Student",
+      "email": "student@joyful.com",
+      "password": "123456",
+      "role": "student",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "user-1779805111015",
+      "name": "parvani",
+      "email": "parvanijain2005@gmail.com",
+      "password": "me/you12",
+      "role": "student",
+      "createdAt": "2026-05-26T14:18:31.015Z",
+      "isActive": true
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-angular-basics",
+      "title": "Angular Basics",
+      "description": "Build a strong foundation in components, templates, services, and routing.",
+      "instructor": "Sarah Smith",
+      "duration": 24,
+      "category": "frontend",
+      "enrolledStudents": 1240,
+      "createdAt": "2026-01-05T00:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "course-advanced-typescript",
+      "title": "Advanced TypeScript",
+      "description": "Learn generics, utility types, strict typing, and scalable application patterns.",
+      "instructor": "John Davis",
+      "duration": 30,
+      "category": "programming",
+      "enrolledStudents": 980,
+      "createdAt": "2026-01-12T00:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "course-data-structures",
+      "title": "Data Structures",
+      "description": "Understand arrays, lists, stacks, queues, trees, graphs, and complexity tradeoffs.",
+      "instructor": "Anita Rao",
+      "duration": 36,
+      "category": "programming",
+      "enrolledStudents": 860,
+      "createdAt": "2026-02-02T00:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "course-web-architecture",
+      "title": "Web Architecture",
+      "description": "Explore frontend, backend, APIs, authentication, caching, and deployment boundaries.",
+      "instructor": "Mike Johnson",
+      "duration": 28,
+      "category": "architecture",
+      "enrolledStudents": 710,
+      "createdAt": "2026-02-18T00:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": "course-system-design-basics",
+      "title": "System Design Basics",
+      "description": "Practice designing reliable systems with load balancing, storage, queues, and scaling.",
+      "instructor": "Emma Wilson",
+      "duration": 32,
+      "category": "design",
+      "enrolledStudents": 650,
+      "createdAt": "2026-03-01T00:00:00.000Z",
+      "isActive": true
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "user-1779805111015-course-web-architecture",
+      "userId": "user-1779805111015",
+      "courseId": "course-web-architecture",
+      "enrolledAt": "2026-05-27T10:34:24.590Z",
+      "progress": 10,
+      "completed": false
+    },
+    {
+      "id": "user-1779805111015-course-data-structures",
+      "userId": "user-1779805111015",
+      "courseId": "course-data-structures",
+      "enrolledAt": "2026-05-27T10:35:03.672Z",
+      "progress": 15,
+      "completed": false
+    }
+  ]
+}

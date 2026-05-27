@@ -1,0 +1,9 @@
+<div class="toast-container">
+  <div
+    *ngFor="let notification of notificationService.notifications$ | async"
+    class="toast"
+    [class]="'toast toast-' + notification.type">
+    <span>{{ notification.message }}</span>
+    <button type="button" class="toast-close" (click)="notificationService.dismiss(notification.id)">x</button>
+  </div>
+</div>

@@ -1,0 +1,168 @@
+.course-detail-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.back-btn {
+  align-self: flex-start;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334155;
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.detail-header h1 {
+  margin: 0 0 0.75rem 0;
+  color: #2c3e50;
+}
+
+.detail-header p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 1.5rem;
+}
+
+.detail-panel {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.detail-panel h2 {
+  margin: 0 0 1rem 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dt {
+  color: #64748b;
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  color: #1e293b;
+  font-weight: 700;
+  text-align: right;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.category-frontend {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.category-programming {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.category-architecture {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.category-design {
+  background-color: #fce7f3;
+  color: #9d174d;
+}
+
+.enrollment-state {
+  color: #475569;
+  margin: 0 0 1.5rem 0;
+}
+
+.progress-section {
+  margin-bottom: 1.5rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  color: #334155;
+}
+
+.progress-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #2563eb;
+}
+
+.btn {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.btn-enroll {
+  background-color: #2563eb;
+}
+
+.btn-unenroll {
+  background-color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .detail-header,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-header {
+    flex-direction: column;
+  }
+}

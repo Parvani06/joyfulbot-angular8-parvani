@@ -1,0 +1,37 @@
+<div class="chat-wrapper">
+
+  <h2>JoyfulBot Assistant</h2>
+
+  <div class="chat-box" #chatBox>
+
+    <div *ngFor="let msg of messages"
+         class="message"
+         [class.user-message]="msg.sender === 'user'"
+         [class.bot-message]="msg.sender === 'bot'">
+
+      <div class="msg-content">
+        <div class="msg-text">{{ msg.text }}</div>
+        <div class="msg-time" *ngIf="msg.timestamp">{{ msg.timestamp | date:'shortTime' }}</div>
+      </div>
+
+    </div>
+
+    <div *ngIf="isTyping" class="message bot-message typing-indicator">
+      <div class="msg-content">
+        <div class="msg-text">JoyfulBot is typing...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="input-area">
+    <input
+      [(ngModel)]="inputText"
+      placeholder="Type your message..."
+      (keyup.enter)="send()"
+    />
+
+    <button (click)="send()" class="send-btn">Send</button>
+  </div>
+
+</div>
